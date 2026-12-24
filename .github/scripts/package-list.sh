@@ -2,11 +2,11 @@
 set -euo pipefail
 
 IMAGE="docker-alpine-s6-pkg-list"
-OUTPUT_FILE="packages.txt"
+OUTPUT_FILE="packages-x86_64.txt"
 
 # Build the image so the list reflects the final layers
 # (base alpine + apk upgrade + s6 overlay + build deps)
-docker build -t "${IMAGE}" -f Dockerfile_alpiner-core .
+docker build -t "${IMAGE}" -f Dockerfile_alpiner .
 
 docker run --rm "${IMAGE}" sh -c 'apk list --installed | grep -v {base,run}-deps ' > "${OUTPUT_FILE}"
 
