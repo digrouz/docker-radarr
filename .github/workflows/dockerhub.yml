@@ -30,7 +30,7 @@ jobs:
         uses: docker/build-push-action@master
         with:
           context: .
-          file: Dockerfile_alpine-core
+          file: Dockerfile_alpine
           push: true
           tags: ${{ secrets.DOCKERHUB_USERNAME }}/radarr:latest
       -
@@ -38,17 +38,9 @@ jobs:
         uses: docker/build-push-action@master
         with:
           context: .
-          file: Dockerfile_alpine-core
+          file: Dockerfile_alpine
           push: true
           tags: ${{ secrets.DOCKERHUB_USERNAME }}/radarr:alpine
-      -
-        name: Build and push tag alpine
-        uses: docker/build-push-action@master
-        with:
-          context: .
-          file: Dockerfile_alpine-core
-          push: true
-          tags: ${{ secrets.DOCKERHUB_USERNAME }}/radarr:alpine-core
   dockerHubDescription:
     runs-on: ubuntu-latest
     steps:

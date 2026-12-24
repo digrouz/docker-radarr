@@ -2,6 +2,7 @@
 
 [![auto-update](https://github.com/digrouz/docker-radarr/actions/workflows/auto-update.yml/badge.svg)](https://github.com/digrouz/docker-radarr/actions/workflows/auto-update.yml)
 [![dockerhub](https://github.com/digrouz/docker-radarr/actions/workflows/dockerhub.yml/badge.svg)](https://github.com/digrouz/docker-radarr/actions/workflows/dockerhub.yml)
+[![package-list](https://github.com/digrouz/docker-radarr/actions/workflows/package-list.yml/badge.svg)](https://github.com/digrouz/docker-radarr/actions/workflows/package-list.yml)
 ![Docker Pulls](https://img.shields.io/docker/pulls/digrouz/radarr)
 
 Installs Radarr into a Linux Container
@@ -13,8 +14,7 @@ Installs Radarr into a Linux Container
 Several tag are available:
 
 * latest: see alpine-core
-* alpine: see alpine-core
-* alpine-core: [Dockerfile_alpine-core: .net core version](https://github.com/digrouz/docker-radarr/blob/master/Dockerfile_alpine-core)
+* alpine: [Dockerfile_alpine](https://github.com/digrouz/docker-radarr/tree/master/Dockerfile_alpine)
 
 ## Description
 

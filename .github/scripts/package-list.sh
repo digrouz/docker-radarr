@@ -6,7 +6,7 @@ OUTPUT_FILE="packages.txt"
 
 # Build the image so the list reflects the final layers
 # (base alpine + apk upgrade + s6 overlay + build deps)
-docker build -t "${IMAGE}" -f Dockerfile_alpine .
+docker build -t "${IMAGE}" -f Dockerfile_alpiner-core .
 
 docker run --rm "${IMAGE}" sh -c 'apk list --installed | grep -v {base,run}-deps ' > "${OUTPUT_FILE}"
 
