@@ -2,13 +2,15 @@ FROM digrouz/alpine-s6:latest
 LABEL maintainer="DI GREGORIO Nicolas <nicolas.digregorio@gmail.com>"
 
 ARG RADARR_VERSION='7.1.2.11103'
+ARG RADARR_ARCH='x64'
 
 ### Environment variables
 ENV LANG='en_US.UTF-8' \
     LANGUAGE='en_US.UTF-8' \
     TERM='xterm' \
     XDG_CONFIG_HOME='/config/xdg' \
-    RADARR_VERSION="${RADARR_VERSION}"
+    RADARR_VERSION="${RADARR_VERSION}" \
+    RADARR_ARCH="${RADARR_ARCH}"
     
 ### Copy config files
 COPY root/ /
@@ -27,7 +29,7 @@ RUN set -x && \
       libintl \
       sqlite-libs \
     && \
-    curl -SsL https://github.com/Radarr/Radarr/releases/download/v${RADARR_VERSION}/Radarr.master.${RADARR_VERSION}.linux-musl-core-x64.tar.gz -o /tmp/radarr.tar.gz && \
+    curl -SsL https://github.com/Radarr/Radarr/releases/download/v${RADARR_VERSION}/Radarr.master.${RADARR_VERSION}.linux-musl-core-${RADARR_ARCH}.tar.gz -o /tmp/radarr.tar.gz && \
     tar xzf /tmp/radarr.tar.gz -C /opt && \
     echo "export XDG_CONFIG_HOME='${XDG_CONFIG_HOME}'" >> /etc/profile.d/docker-xdg.sh && \
     chmod 0755 /opt/Radarr && \
